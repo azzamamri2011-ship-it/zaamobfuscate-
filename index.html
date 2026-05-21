@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>ZaamObfuscate — Code Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<div class="container">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div>
+        <div class="logo-text">Zaam<span>Obfuscate</span></div>
+        <div class="logo-sub">CODE SHIELD v2.0</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="badge">BETA</div>
+      <div class="header-label">JS + HTML</div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-tag">⚡ OBFUSCATE · PROTECT · ENCODE</div>
+    <h1>
+      Protect Your<br>
+      <span class="hl-green">Code</span> from
+      <span class="hl-purple">Prying Eyes</span>
+    </h1>
+    <p>
+      Obfuscate JavaScript dan HTML kamu menjadi sulit dibaca
+      namun tetap berjalan sempurna di browser.
+      Free, cepat, langsung di browser.
+    </p>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TABS
+  ══════════════════════════════════════════ -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('js')">⚡ JavaScript</button>
+    <button class="tab-btn"        onclick="switchTab('html')">🌐 HTML</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TAB: JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <div id="tab-js" class="tab-content active">
+
+    <div class="info-banner">
+      <strong>JS Obfuscation</strong> — Mengubah variabel, fungsi, dan string
+      menjadi karakter acak + hex encoding. Logika tetap berjalan 100%.
+    </div>
+
+    <!-- Upload -->
+    <div class="upload-zone" id="uploadZoneJS"
+         onclick="document.getElementById('fileInputJS').click()"
+         ondragover="dragOver(event,'uploadZoneJS')"
+         ondragleave="dragLeave('uploadZoneJS')"
+         ondrop="dropFile(event,'inputJS','uploadZoneJS')">
+      <input type="file" id="fileInputJS" accept=".js,.txt"
+             style="display:none" onchange="readFile(this,'inputJS')">
+      <div class="upload-icon">📂</div>
+      <p>Drag &amp; drop file <strong>.js</strong> atau <strong>klik untuk upload</strong></p>
+      <p style="font-size:11px;margin-top:4px">atau ketik langsung di editor</p>
+    </div>
+
+    <!-- Editor -->
+    <div class="editor-wrap">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="dot dot-green"></div>
+            INPUT — SOURCE CODE
+          </div>
+          <div class="panel-actions">
+            <button class="btn-icon" onclick="clearArea('inputJS')">Clear</button>
+            <button class="btn-icon" onclick="pasteClipboard('inputJS')">Paste</button>
+          </div>
+        </div>
+        <textarea id="inputJS" placeholder="// Masukkan kode JavaScript di sini...
+function hello(name) {
+  var msg = 'Hello, ' + name;
+  alert(msg);
+}
+hello('World');"></textarea>
+      </div>
+
+      <div class="panel" id="outputJSPanel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="dot dot-red"></div>
+            OUTPUT — OBFUSCATED
+          </div>
+          <div class="panel-actions">
+            <button class="btn-icon" onclick="copyOutput('outputJS')">Copy</button>
+            <button class="btn-icon" onclick="downloadOutput('outputJS','obfuscated.js')">↓ Save</button>
+          </div>
+        </div>
+        <textarea id="outputJS"
+                  placeholder="// Hasil obfuscation muncul di sini..."
+                  readonly></textarea>
+      </div>
+    </div><!-- /editor-wrap -->
+
+    <!-- Options -->
+    <div class="options-bar">
+      <div class="options-title">⚙ Opsi Obfuscation</div>
+      <div class="options-grid">
+
+        <label class="option-item checked" id="opt_rename">
+          <input type="checkbox" checked>
+          <div class="check-box">✓</div>
+          <div>
+            <div class="option-label">Rename Variables</div>
+            <div class="option-desc">Ganti nama var/func</div>
+          </div>
+        </label>
+
+        <label class="option-item checked" id="opt_string">
+          <input type="checkbox" checked>
+          <div class="check-box">✓</div>
+          <div>
+            <div class="option-label">String Encryption</div>
+            <div class="option-desc">Encode string ke hex</div>
+          </div>
+        </label>
+
+        <label class="option-item checked" id="opt_selfdefend">
+          <input type="checkbox" checked>
+          <div class="check-box">✓</div>
+          <div>
+            <div class="option-label">Self Defending</div>
+            <div class="option-desc">Anti format/beautify</div>
+          </div>
+        </label>
+
+        <label class="option-item checked" id="opt_deadcode">
+          <input type="checkbox" checked>
+          <div class="check-box">✓</div>
+          <div>
+            <div class="option-label">Dead Code Inject</div>
+            <div class="option-desc">Tambah kode dummy</div>
+          </div>
+        </label>
+
+        <label class="option-item checked" id="opt_control">
+          <input type="checkbox" checked>
+          <div class="check-box">✓</div>
+          <div>
+            <div class="option-label">Control Flow</div>
+            <div class="option-desc">Acak alur eksekusi</div>
+          </div>
+        </label>
+
+        <label class="option-item" id="opt_debug">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <div>
+            <div class="option-label">Anti Debugger</div>
+            <div class="option-desc">Block DevTools</div>
+          </div>
+        </label>
+
+      </div><!-- /options-grid -->
+
+      <div class="intensity-wrap">
+        <span class="intensity-label">INTENSITY:</span>
+        <input type="range" id="intensitySlider" min="1" max="5" value="3"
+               oninput="updateIntensity(this.value)">
+        <span class="intensity-val" id="intensityVal">Medium</span>
+      </div>
+    </div><!-- /options-bar -->
+
+    <!-- Mode -->
+    <div class="mode-wrap">
+      <button class="mode-btn active" id="mode_heavy"  onclick="setMode('heavy')">HEAVY</button>
+      <button class="mode-btn"        id="mode_medium" onclick="setMode('medium')">MEDIUM</button>
+      <button class="mode-btn"        id="mode_light"  onclick="setMode('light')">LIGHT</button>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-row">
+      <button class="btn-main" id="btnObfuscateJS" onclick="obfuscateJS()">
+        <span>🛡️</span> Obfuscate JS
+      </button>
+      <button class="btn-secondary" onclick="copyOutput('outputJS')">
+        <span>📋</span> Copy
+      </button>
+      <button class="btn-secondary" onclick="downloadOutput('outputJS','obfuscated.js')">
+        <span>💾</span> Download .js
+      </button>
+      <button class="btn-danger" onclick="clearAll('JS')">
+        <span>🗑️</span> Reset
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-chip">
+        <span class="stat-label">Input</span>
+        <span class="stat-val" id="statInputJS">0 chars</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Output</span>
+        <span class="stat-val" id="statOutputJS">0 chars</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Ratio</span>
+        <span class="stat-val" id="statRatioJS">—</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Level</span>
+        <span class="stat-val" id="statLevelJS">—</span>
+      </div>
+    </div>
+
+  </div><!-- /tab-js -->
+
+  <!-- ══════════════════════════════════════════
+       TAB: HTML
+  ══════════════════════════════════════════ -->
+  <div id="tab-html" class="tab-content">
+
+    <div class="info-banner">
+      <strong>HTML Obfuscation</strong> — Encode HTML ke base64 / hex entities /
+      JavaScript document.write sehingga source tidak bisa dibaca langsung.
+    </div>
+
+    <!-- Upload -->
+    <div class="upload-zone" id="uploadZoneHTML"
+         onclick="document.getElementById('fileInputHTML').click()"
+         ondragover="dragOver(event,'uploadZoneHTML')"
+         ondragleave="dragLeave('uploadZoneHTML')"
+         ondrop="dropFile(event,'inputHTML','uploadZoneHTML')">
+      <input type="file" id="fileInputHTML" accept=".html,.htm,.txt"
+             style="display:none" onchange="readFile(this,'inputHTML')">
+      <div class="upload-icon">📂</div>
+      <p>Drag &amp; drop file <strong>.html</strong> atau <strong>klik untuk upload</strong></p>
+    </div>
+
+    <!-- Editor -->
+    <div class="editor-wrap">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="dot dot-purple"></div>
+            INPUT — HTML SOURCE
+          </div>
+          <div class="panel-actions">
+            <button class="btn-icon" onclick="clearArea('inputHTML')">Clear</button>
+            <button class="btn-icon" onclick="pasteClipboard('inputHTML')">Paste</button>
+          </div>
+        </div>
+        <textarea id="inputHTML" placeholder="<!DOCTYPE html>
+<html>
+<head><title>My Site</title></head>
+<body>
+  <h1>Hello World!</h1>
+</body>
+</html>"></textarea>
+      </div>
+
+      <div class="panel" id="outputHTMLPanel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="dot dot-red"></div>
+            OUTPUT — OBFUSCATED
+          </div>
+          <div class="panel-actions">
+            <button class="btn-icon" onclick="copyOutput('outputHTML')">Copy</button>
+            <button class="btn-icon" onclick="downloadOutput('outputHTML','obfuscated.html')">↓ Save</button>
+          </div>
+        </div>
+        <textarea id="outputHTML"
+                  placeholder="<!-- Hasil HTML obfuscation muncul di sini -->"
+                  readonly></textarea>
+      </div>
+    </div><!-- /editor-wrap -->
+
+    <!-- HTML Options -->
+    <div class="options-bar">
+      <div class="options-title">⚙ Metode HTML Obfuscation</div>
+      <div class="options-grid">
+
+        <label class="option-item checked" id="hopt_base64">
+          <input type="checkbox" checked>
+          <div class="check-box">✓</div>
+          <div>
+            <div class="option-label">Base64 + eval()</div>
+            <div class="option-desc">Encode ke base64 wrap</div>
+          </div>
+        </label>
+
+        <label class="option-item" id="hopt_hex">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <div>
+            <div class="option-label">Hex Entity Encode</div>
+            <div class="option-desc">Semua char → &amp;#xHH;</div>
+          </div>
+        </label>
+
+        <label class="option-item" id="hopt_docwrite">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <div>
+            <div class="option-label">document.write()</div>
+            <div class="option-desc">JS encode + write</div>
+          </div>
+        </label>
+
+        <label class="option-item" id="hopt_multi">
+          <input type="checkbox">
+          <div class="check-box"></div>
+          <div>
+            <div class="option-label">Multi-Layer MAX</div>
+            <div class="option-desc">Base64 + Hex + JS</div>
+          </div>
+        </label>
+
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-row">
+      <button class="btn-main" id="btnObfuscateHTML" onclick="obfuscateHTML()">
+        <span>🌐</span> Obfuscate HTML
+      </button>
+      <button class="btn-secondary" onclick="copyOutput('outputHTML')">
+        <span>📋</span> Copy
+      </button>
+      <button class="btn-secondary" onclick="downloadOutput('outputHTML','obfuscated.html')">
+        <span>💾</span> Download .html
+      </button>
+      <button class="btn-danger" onclick="clearAll('HTML')">
+        <span>🗑️</span> Reset
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-chip">
+        <span class="stat-label">Input</span>
+        <span class="stat-val" id="statInputHTML">0 chars</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Output</span>
+        <span class="stat-val" id="statOutputHTML">0 chars</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Ratio</span>
+        <span class="stat-val" id="statRatioHTML">—</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Method</span>
+        <span class="stat-val" id="statMethodHTML">—</span>
+      </div>
+    </div>
+
+  </div><!-- /tab-html -->
+
+</div><!-- /container -->
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <p>ZaamObfuscate · Runs entirely in your browser ·
+       <span>No data sent to server</span> · 2024</p>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Script -->
+<script src="app.js"></script>
+
+</body>
+</html>
